@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelMate — Trip planner</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#overview"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#007867"/><path d="M7 20 32 8 21 33l-3-11z" fill="white"/><path d="m18 22 14-14-11 17" fill="#79d9ad"/></svg>TravelMate</a>
+<a href="#overview">Overview</a><a href="#trips">Trips</a>
+<button id="addUser" class="outline">+ Add traveler</button>
+</nav></header>
+<main id="overview">
+<section class="hero">
+<svg viewBox="0 0 1200 275" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79c6cb"/><stop offset=".64" stop-color="#ffe1ab"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#79c8be"/><stop offset="1" stop-color="#197a82"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#072f38"/><stop offset=".34" stop-color="#07343c"/><stop offset=".73" stop-color="#07343c" stop-opacity="0"/></linearGradient>
+<path id="tree" d="M0 0 -9 25 -4 24 -14 43 -6 41 -19 64 -2 61 -2 70 2 70 2 61 19 64 6 41 14 43 4 24 9 25Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1200V275H0Z"/>
+<circle cx="952" cy="93" r="54" fill="#fff3be"/>
+<path fill="#fdf0d5" opacity=".65" d="M701 71h163l-66-6-31-9-27 10ZM959 112h180l-77-7-27-6-31 8Z"/>
+<path fill="#80a7a0" d="M0 172 581 99 640 120 717 54 749 89 779 70 871 150 896 135 943 161 1038 82 1094 122 1200 34V200H0Z"/>
+<path fill="#fff6dd" d="m667 98 50-44 32 35-22-10-5 10-12-13-13 14-4-5ZM749 89l30-19 43 38-29-14-7 4-11-14ZM999 115l39-33 40 28-32-10-5 9-12-11Z"/>
+<path fill="#417d7a" d="M0 181 555 40 747 138 797 120 932 184 1024 155 1143 94 1200 125V206H0Z"/>
+<path fill="url(#sea)" d="M0 177H1200V275H0Z"/>
+<path stroke="#ffe8b2" stroke-width="3" opacity=".8" d="M916 182h72m-58 6h43m-64 6h96m-82 8h46m-27 9h65m-96 10h62m-39 11h36m-71 14h42"/>
+<path fill="#14575a" d="M0 205V0L651 99 733 151 843 189ZM1200 81 1109 156 1011 193 1200 205Z"/>
+<g fill="#093d43"><use href="#tree" x="1042" y="169"/><use href="#tree" transform="translate(1092 124) scale(1.6)"/><use href="#tree" transform="translate(1147 38) scale(2.7)"/><use href="#tree" transform="translate(1193 70) scale(2.5)"/>
+<path d="M1200 191 1088 222 976 259 855 275H1200ZM0 172 692 215 870 275H0Z"/>
+<use href="#tree" transform="translate(695 134) scale(1.55)"/><use href="#tree" transform="translate(748 185) scale(.9)"/></g>
+<path fill="#fff6da" d="M865 181v34h-19ZM869 193v22h10Z"/><path fill="#15444a" d="M843 218h40l-8 6h-26Z"/>
+<path fill="none" stroke="#175058" stroke-width="2.4" d="M825 40q8 0 12 6 3-7 11-9m-4 20q6 0 9 4 4-5 9-6m140-23q7-2 11 4 3-7 10-8"/>
+<path fill="url(#fade)" d="M0 0H1200V275H0Z"/>
+</svg>
+<div><small>TRIP DASHBOARD</small><h1>Where to next?</h1>
+<p>Plan your routes, dates and budgets in one place.</p>
+<button id="newTrip">＋ New trip</button></div>
+</section>
+<section class="stats" aria-label="All plans">
+<div><span>Total trips</span><strong id="total">—</strong></div>
+<div><span>Destinations</span><strong id="places">—</strong></div>
+<div><span>Planned budget</span><strong id="budgetTotal">—</strong></div>
+<div><span>Upcoming trips</span><strong id="upcoming">—</strong></div>
+</section>
+<section id="trips">
+<div class="row"><h2>Travel plans <span id="count"></span></h2><button class="plain" id="reload">↻ Refresh</button></div>
+<form id="filters">
+<input id="search" type="search" aria-label="Search destination" placeholder="Search destination">
+<select id="person" aria-label="Traveler"><option value="">All travelers</option></select>
+<select id="month" aria-label="Departure month"><option value="">All months</option></select>
+<select id="year" aria-label="Departure year"><option value="">All years</option></select>
+<button type="reset" class="plain">Clear</button>
+</form>
+<div id="state" role="status">Loading travel plans…</div>
+<div id="cards"></div>
+</section>
+</main>
+<template id="card">
+<article>
+<div class="row"><span class="badge"></span><span class="duration"></span></div>
+<h3></h3><p class="route"></p>
+<p class="dates"></p><p class="notes"></p>
+<div class="actions"><strong></strong><button class="outline edit">Edit</button><button class="plain danger delete">Delete</button></div>
+</article>
+</template>
+<dialog id="traveler" aria-labelledby="travTitle">
+<form id="travForm">
+<h2 id="travTitle">Add traveler</h2>
+<label>Full name<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+<label>Phone (optional)<input name="phone" type="tel" maxlength="15" autocomplete="tel"></label>
+<p class="error" role="alert"></p>
+<div class="buttons"><button class="outline cancel" type="button">Cancel</button><button>Add traveler</button></div>
+</form></dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="tripForm">
+<h2 id="editTitle">New trip</h2>
+<label>Traveler<select required id="owner"></select></label>
+<div class="pair"><label>From<input required name="source" maxlength="100" placeholder="Bengaluru"></label>
+<label>Destination<input required name="destination" maxlength="100" placeholder="Goa"></label></div>
+<div class="pair"><label>Departure<input required name="startDate" type="date" min="1000-01-01" max="9999-12-31"></label>
+<label>Return<input required name="endDate" type="date" min="1000-01-01" max="9999-12-31"></label></div>
+<label>Budget (₹)<input required name="budget" type="number" min="0" max="99999999.99" step=".01"></label>
+<label>Notes (optional)<textarea name="description" rows="3" maxlength="10000"></textarea></label>
+<p class="error" role="alert"></p>
+<div class="buttons"><button type="button" class="outline cancel">Cancel</button><button id="save">Create trip</button></div>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="delTitle"><form id="deleteForm">
+<h2 id="delTitle">Delete trip?</h2><p id="warning"></p><p class="error" role="alert"></p>
+<div class="buttons"><button type="button" class="outline cancel" autofocus>Cancel</button><button class="red">Delete trip</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
